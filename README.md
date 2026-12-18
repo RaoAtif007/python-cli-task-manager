@@ -95,9 +95,9 @@ Manually execute these browser checks before reporting them as passed. Test the 
 ## Author Details
 
 Replace placeholders before publishing:
-- **GitHub Username:** `YOUR_GITHUB_USERNAME`
+- **GitHub Username:** `RaoAtif007`
 - **Repository URL:** `https://github.com/YOUR_GITHUB_USERNAME/python-cli-task-manager`
-- **Email:** `YOUR_EMAIL_ADDRESS` (optional; publish only if you want it public).
+- **Email:** `atifdilshad007@gmail.com` (optional; publish only if you want it public).
 
 ## Suggested Commit
 
