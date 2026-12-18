@@ -1,186 +1,108 @@
-# Python CLI Task Manager
+# Python CLI Task Manager — Task Studio
 
-![CLI Task Manager banner](assets/task-manager-banner.svg)
+![Task Studio](assets/task-manager-banner.svg)
 
-A beginner-friendly Python command-line project containing two independent programs for organizing daily tasks and analyzing task progress.
+A Python project containing two independent command-line programs and a responsive HTML preview. The visual theme uses **Desert Sun** (`#E8B85B`) and **Dark Blue** (`#101F3B`).
 
-## Project Overview
+## Open the Web Preview
 
-This project demonstrates menu-driven task management, input validation, Python data structures, searching/filtering, and progress reporting. Both programs run independently and do not share task data.
+<p align="center">
+  <a href="web/task-manager.html"><img src="https://img.shields.io/badge/OPEN-TASK%20MANAGER-E8B85B?style=for-the-badge&labelColor=101F3B" alt="Open Task Manager"></a>
+  &nbsp;
+  <a href="web/task-summary.html"><img src="https://img.shields.io/badge/OPEN-TASK%20SUMMARY-E8B85B?style=for-the-badge&labelColor=101F3B" alt="Open Task Summary"></a>
+</p>
 
-## Description of Both Programs
-
-### `task_manager.py` — CLI Task Manager
-- Add tasks with a title, description, category, unique ID, and initial `Pending` status.
-- Display all tasks and search by ID or title.
-- Update status to `Pending` or `Completed`.
-- Delete tasks after confirmation.
-- Filter tasks by `Study`, `Work`, `Personal`, or `Health`.
-- Count total, pending, and completed tasks.
-- Repeat the menu until Exit; handle invalid choices and invalid/empty inputs.
-
-Tasks are stored in a Python list in memory and are cleared when the application closes.
-
-### `task_summary_analyzer.py` — Task Summary and Progress Analyzer
-- Independently collect a user-selected number of task titles, categories, and statuses.
-- Validate task count, non-empty titles, categories, and statuses.
-- Report total/completed/pending tasks and counts for each category.
-- Calculate completion percentage and list pending/completed tasks.
-- Handle zero tasks safely.
-
-## Python Concepts Used
-
-| Concept | Application |
-|---|---|
-| Variables and data types | Store IDs, text, counts, and task dictionaries. |
-| `input()` / `print()` | Collect input and display menus/reports. |
-| Conditions | Validate choices and control program flow. |
-| `while` loops | Repeat menus and input validation. |
-| `for` loops / `range()` | Process tasks and build reports. |
-| Functions and parameters | Separate features into reusable functions. |
-| Return values and scope | Return validated values/next IDs; keep application data local. |
-| String methods | `.strip()`, `.title()`, `.casefold()`. |
-| Lists | `.append()`, `.remove()`, filtering, and `len()`. |
-| Tuples | Fixed category and status options. |
-| Error handling | `try/except` for invalid numeric input. |
-| f-strings | Format task details and report values. |
+Open `index.html` for the project landing page. The two buttons above link to separate pages.
 
 ## Repository Structure
 
 ```text
 python-cli-task-manager/
+├── index.html
 ├── task_manager.py
 ├── task_summary_analyzer.py
 ├── README.md
-├── TEST_RESULTS.txt
-└── assets/
-    └── task-manager-banner.svg
+├── assets/task-manager-banner.svg
+└── web/
+    ├── styles.css
+    ├── task-manager.html
+    └── task-summary.html
 ```
 
-## Requirements
+## Python Programs
 
-- Python 3.8 or newer recommended.
-- No third-party libraries required.
+### `task_manager.py`
+Terminal menu for adding, displaying, searching, updating, deleting, filtering, and counting tasks.
 
-Check Python: `python --version`
+### `task_summary_analyzer.py`
+Independent terminal program that collects its own task data and reports totals, category counts, completion percentage, and pending/completed lists.
 
-## How to Run Both Programs
+## HTML Preview
 
-Clone and enter the repository:
+- `index.html`: landing page with navigation to both interfaces.
+- `web/task-manager.html`: Add/Edit/Delete, status toggle, search, category filter, and live counts.
+- `web/task-summary.html`: summary table, status filter, category breakdown, progress bar, and pending/completed lists.
+- `web/styles.css`: responsive shared styling.
+- `assets/task-manager-banner.svg`: custom SVG banner.
 
-```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/python-cli-task-manager.git
-cd python-cli-task-manager
-```
+**Data note:** The HTML preview stores tasks in browser `localStorage`. The CLI programs keep their data in memory while running. They do not currently synchronize; connecting them requires a Python backend/API.
 
-Run Program 1:
+## Run the Python Programs
+
+Python 3.8+ recommended; no external packages required.
 
 ```bash
 python task_manager.py
-```
-
-Run Program 2 separately:
-
-```bash
 python task_summary_analyzer.py
 ```
 
-On some systems, use `python3` instead of `python`.
+Run each command separately. Use `python3` if required by your system.
 
-## Sample Input and Output
+## Preview Locally
 
-### Program 1
+Open `index.html` in a browser, or run this from the repository root:
 
-Sample interaction:
-
-```text
-Enter your choice (1-8): 1
-Task title: Complete Python assignment
-Task description: Finish functions and lists practice
-Categories: Study, Work, Personal, Health
-Choose category: Study
-Task added successfully. Your task ID is 1.
+```bash
+python -m http.server 8000
 ```
 
-When viewing tasks, the program displays:
+Then visit `http://localhost:8000`.
 
-```text
-Task ID: 1
-Title: Complete Python assignment
-Description: Finish functions and lists practice
-Category: Study
-Status: Pending
-```
+## Publish the HTML Preview with GitHub Pages
 
-### Program 2
+1. Push the repository to GitHub.
+2. Open **Settings → Pages**.
+3. Choose **Deploy from a branch**.
+4. Select `main` and `/ (root)`, then save.
+5. Open the published GitHub Pages URL. The landing page is `index.html`; the README links navigate to the two HTML pages.
 
-Sample input: two tasks — `Read Python chapter / Study / Completed` and `Submit project / Work / Pending`.
+## Python Concepts
 
-Expected report for that input (also verified in execution tests for the same 50% calculation pattern):
+Variables and data types, input/output, conditionals, loops, functions, parameters and return values, scope, string methods, lists, tuples, searching/filtering, validation, exception handling, and f-strings.
 
-```text
-Total tasks: 2
-Completed tasks: 1
-Pending tasks: 1
+## Browser Testing Checklist
 
-Tasks by category:
-Study: 1
-Work: 1
-Personal: 0
-Health: 0
+- [ ] Open landing page and navigate to both separate pages.
+- [ ] Add a task and confirm it appears in the summary table.
+- [ ] Edit a task and change its status.
+- [ ] Confirm counts and progress update.
+- [ ] Search and filter tasks.
+- [ ] Delete a task.
+- [ ] Refresh and confirm browser localStorage retains tasks.
 
-Task completion: 50.0%
-
-Pending tasks:
-- Submit project (Work)
-
-Completed tasks:
-- Read Python chapter (Study)
-```
-
-## Unit Cases & Test Cases with Test Results
-
-Both command-line programs were executed using scripted input. Each test checked for a successful process exit and the expected output.
-
-**Execution summary: 16 passed, 0 failed, out of 16 tests.**
-
-| Test scenario | Result | Process exit code |
-|---|---:|---:|
-| P1 empty-list display | PASS | 0 |
-| P1 add valid task | PASS | 0 |
-| P1 empty title and description validation | PASS | 0 |
-| P1 invalid category validation | PASS | 0 |
-| P1 search existing and missing | PASS | 0 |
-| P1 update status | PASS | 0 |
-| P1 delete task | PASS | 0 |
-| P1 invalid menu choice | PASS | 0 |
-| P1 exit | PASS | 0 |
-| P2 multiple valid tasks and category counts | PASS | 0 |
-| P2 zero tasks | PASS | 0 |
-| P2 empty title validation | PASS | 0 |
-| P2 invalid category and status validation | PASS | 0 |
-| P2 100 percent completion | PASS | 0 |
-| P2 zero percent completion | PASS | 0 |
-| P2 mixed completion | PASS | 0 |
-
-Coverage includes valid and invalid inputs, empty task lists, search success/failure, status updates, deletion, invalid menu choices, zero tasks, and 100%/0%/mixed completion. The test execution log is in `TEST_RESULTS.txt`. Re-run the programs on your own computer before submission.
+Manually execute these browser checks before reporting them as passed. Test the Python CLI programs separately as well.
 
 ## Author Details
 
-Replace these placeholders before publishing:
-
+Replace placeholders before publishing:
 - **GitHub Username:** `YOUR_GITHUB_USERNAME`
-- **GitHub Repository URL:** `https://github.com/YOUR_GITHUB_USERNAME/python-cli-task-manager`
-- **Email Address:** `YOUR_EMAIL_ADDRESS`
+- **Repository URL:** `https://github.com/YOUR_GITHUB_USERNAME/python-cli-task-manager`
+- **Email:** `YOUR_EMAIL_ADDRESS` (optional; publish only if you want it public).
 
-Only publish an email address if you are comfortable making it public.
+## Suggested Commit
 
-## Future Improvements
-
-- Save tasks permanently with JSON or SQLite.
-- Add due dates and priorities.
-- Add a dedicated automated test suite.
-
-## License
-
-Add a license if you want others to reuse or modify this project.
+```bash
+git add .
+git commit -m "Add responsive Task Studio web preview and summary dashboard"
+git push origin main
+```
