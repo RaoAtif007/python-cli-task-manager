@@ -7,12 +7,20 @@ A Python project containing two independent command-line programs and a responsi
 ## Open the Web Preview
 
 <p align="center">
-  <a href="https://raoatif007.github.io/python-cli-task-manager/web/task-manager.html" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/badge/OPEN-TASK%20MANAGER-E8B85B?style=for-the-badge&labelColor=101F3B" alt="Open Task Manager">
+  <a href="https://raoatif007.github.io/python-cli-task-manager/web/task-manager.html"
+     target="_blank"
+     rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/OPEN-TASK_MANAGER-E8B85B?style=for-the-badge&labelColor=101F3B"
+         alt="Open Task Manager">
   </a>
-  &nbsp;
-  <a href="https://raoatif007.github.io/python-cli-task-manager/web/task-summary.html" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/badge/OPEN-TASK%20SUMMARY-E8B85B?style=for-the-badge&labelColor=101F3B" alt="Open Task Summary">
+
+  &nbsp;&nbsp;
+
+  <a href="https://raoatif007.github.io/python-cli-task-manager/web/task-summary.html"
+     target="_blank"
+     rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/OPEN-TASK_SUMMARY-E8B85B?style=for-the-badge&labelColor=101F3B"
+         alt="Open Task Summary">
   </a>
 </p>
 
