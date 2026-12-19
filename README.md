@@ -7,9 +7,13 @@ A Python project containing two independent command-line programs and a responsi
 ## Open the Web Preview
 
 <p align="center">
-  <a href="web/task-manager.html"><img src="https://img.shields.io/badge/OPEN-TASK%20MANAGER-E8B85B?style=for-the-badge&labelColor=101F3B" alt="Open Task Manager"></a>
+  <a href="https://raoatif007.github.io/python-cli-task-manager/web/task-manager.html" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/OPEN-TASK%20MANAGER-E8B85B?style=for-the-badge&labelColor=101F3B" alt="Open Task Manager">
+  </a>
   &nbsp;
-  <a href="web/task-summary.html"><img src="https://img.shields.io/badge/OPEN-TASK%20SUMMARY-E8B85B?style=for-the-badge&labelColor=101F3B" alt="Open Task Summary"></a>
+  <a href="https://raoatif007.github.io/python-cli-task-manager/web/task-summary.html" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/OPEN-TASK%20SUMMARY-E8B85B?style=for-the-badge&labelColor=101F3B" alt="Open Task Summary">
+  </a>
 </p>
 
 Open `index.html` for the project landing page. The two buttons above link to separate pages.
